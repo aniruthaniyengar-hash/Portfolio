@@ -1,0 +1,16 @@
+# Publish only the live site: index.html and the assets it loads.
+/*
+!/index.html
+!/.gitignore
+!/README.md
+!/LICENSE
+
+!/assets/
+/assets/**
+!/assets/audio/
+!/assets/audio/gavel.mp3
+!/assets/photos/
+!/assets/photos/suit.webp
+!/assets/photos/about.webp
+!/assets/photos/exp.webp
+!/assets/photos/4.webp

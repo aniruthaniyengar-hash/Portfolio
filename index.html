@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K. Aniruthan — B.A. LL.B., VIT School of Law</title>
+<meta name="description" content="K. Aniruthan — fourth-year B.A. LL.B. student at VIT School of Law, Chennai. Corporate & Commercial Law, Arbitration, Competition, Insolvency, Securities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0908; --gold:#c9a96a; --gold-2:#e6cf9c; --paper:#ece6da; --muted:#9a9184;
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Inter", system-ui, sans-serif;
+    --stage:min(74vh, 44vw);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--ink);color:var(--paper);font-family:var(--sans)}
+  body{overflow:hidden}
+  body.entered{overflow:auto}
+
+  /* ================= INTRO ================= */
+  #intro{position:fixed;inset:0;z-index:50;overflow:hidden;
+    background:radial-gradient(ellipse 55% 65% at 50% 55%,#231b12 0%,#0f0c09 55%,#050404 100%)}
+  #intro .grain{position:absolute;inset:-50%;pointer-events:none;opacity:.06;z-index:9;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation:grain 1s steps(6) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+  #intro .vignette{position:absolute;inset:0;pointer-events:none;z-index:8;
+    background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.7) 100%)}
+
+  .layout{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:end}
+  .stage-col{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+
+  /* the photo is rebuilt from these pieces */
+  #stage{position:relative;width:var(--stage);aspect-ratio:960/951;will-change:transform}
+  .piece{position:absolute;inset:0;background:url(assets/photos/suit.webp) center/100% 100% no-repeat;
+    opacity:0;will-change:transform,opacity,filter;
+    -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);mask-image:linear-gradient(to bottom,#000 80%,transparent 99%)}
+  #stage .halo{position:absolute;inset:-12% -18% 0;z-index:-1;opacity:0;pointer-events:none;
+    background:radial-gradient(ellipse 50% 55% at 50% 45%,rgba(201,169,106,.22),transparent 70%)}
+  #stage .sheen{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,236,200,.28) 50%,transparent 65%);
+    background-size:250% 100%;background-position:120% 0}
+
+  /* final reveal: shadow of the whole figure, then the whole photo builds out of voxels */
+  .fig{position:absolute;inset:0;background:url(assets/photos/suit.webp) center/100% 100% no-repeat;pointer-events:none;opacity:0;
+    -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);mask-image:linear-gradient(to bottom,#000 80%,transparent 99%)}
+  .fig.shadow{z-index:20;filter:brightness(0)}
+  .fig.full{z-index:27}
+  .voxels{position:absolute;inset:0;z-index:25;pointer-events:none;perspective:900px;
+    -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);mask-image:linear-gradient(to bottom,#000 80%,transparent 99%)}
+  .vx{position:absolute;background-image:url(assets/photos/suit.webp);background-repeat:no-repeat;opacity:0;
+    backface-visibility:hidden;box-shadow:inset 0 0 0 .5px rgba(10,9,8,.55)}
+  .scan{position:absolute;left:-4%;right:-4%;height:2px;z-index:26;opacity:0;pointer-events:none;
+    background:linear-gradient(90deg,transparent,var(--gold-2),transparent);box-shadow:0 0 18px 4px rgba(201,169,106,.45)}
+
+  /* exhibit labels */
+  .label{position:absolute;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(-50%)}
+  .label .ex{display:block;font:500 .62rem/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+  .label .t{display:block;font:500 1.55rem/1.1 var(--serif);color:var(--paper);margin-top:.35rem}
+  .label .s{display:block;font:300 .72rem/1.3 var(--sans);letter-spacing:.08em;color:var(--muted);margin-top:.25rem}
+  .label.left{text-align:right}
+  .leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:30}
+  .leaders polyline{fill:none;stroke:var(--gold);stroke-width:.2;stroke-opacity:.9;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+  .dot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--gold-2);
+    box-shadow:0 0 12px var(--gold);opacity:0;pointer-events:none;z-index:31}
+  .label{z-index:30}
+  /* mobile caption instead of side labels */
+  #caption{position:absolute;left:0;right:0;top:19%;text-align:center;pointer-events:none;display:none;z-index:15}
+  #caption .c{position:absolute;left:0;right:0;top:0;opacity:0}
+  #caption .ex{font:500 .6rem/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+  #caption .t{font:500 1.6rem/1.1 var(--serif);margin-top:.4rem}
+  #caption .s{font:300 .72rem/1.3 var(--sans);color:var(--muted);margin-top:.3rem;letter-spacing:.06em}
+
+  #matter{position:absolute;top:9vh;left:0;right:0;text-align:center;opacity:0;
+    font:500 .7rem/1 var(--sans);letter-spacing:.5em;text-transform:uppercase;color:var(--gold)}
+  #matter em{display:block;margin-top:.9rem;font:italic 400 1.05rem/1 var(--serif);letter-spacing:.08em;color:var(--muted);text-transform:none}
+
+  /* right column */
+  .copy{position:relative;align-self:center;padding:0 7vw 0 1vw}
+  .eyebrow{font:500 .7rem/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);opacity:0}
+  .name{font:500 clamp(2.6rem,5.6vw,5.6rem)/.95 var(--serif);letter-spacing:.05em;margin:1.1rem 0 1.3rem;color:var(--paper);white-space:nowrap}
+  .name .ch{display:inline-block;opacity:0}
+  .rule{height:1px;width:min(420px,80%);background:linear-gradient(90deg,var(--gold),transparent);transform-origin:left;transform:scaleX(0)}
+  .sub{font:300 .95rem/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:1.1rem;opacity:0}
+  .areas{display:flex;flex-wrap:wrap;gap:.5rem .55rem;margin-top:1.6rem;max-width:560px}
+  .areas li{list-style:none;font:400 .76rem/1 var(--sans);letter-spacing:.06em;color:var(--paper);
+    border:1px solid #c9a96a55;padding:.55rem .8rem;border-radius:999px;opacity:0}
+  .honour{margin-top:1.5rem;font:italic 400 1.05rem/1.4 var(--serif);color:var(--gold-2);opacity:0}
+  .enter{margin-top:2.2rem;display:inline-flex;align-items:center;gap:.8rem;background:none;border:0;cursor:pointer;
+    font:500 .72rem/1 var(--sans);letter-spacing:.4em;text-transform:uppercase;color:var(--gold);opacity:0}
+  .enter::after{content:"";width:46px;height:1px;background:var(--gold);transition:width .4s ease}
+  .enter:hover::after{width:80px}
+
+  /* gavel + sound block (strikes where the name will appear) */
+  #gavelRig{position:absolute;left:0;top:50%;width:300px;height:220px;transform:translateY(-62%) scale(1.45);transform-origin:left center;pointer-events:none;opacity:0}
+  #gavel{position:absolute;left:40px;top:104px;width:250px;transform-origin:92% 50%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+  #block{position:absolute;left:28px;bottom:0;width:150px}
+  #ring{position:absolute;left:103px;top:190px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+    border:1px solid var(--gold-2);opacity:0;pointer-events:none;box-shadow:0 0 6px rgba(230,207,156,.5)}
+  #flash{position:absolute;inset:0;background:radial-gradient(circle at 70% 50%,rgba(255,226,170,.25),transparent 55%);opacity:0;pointer-events:none;z-index:7}
+
+  /* controls */
+  .ctrl{position:absolute;z-index:20;top:24px;background:none;border:1px solid #ffffff2e;color:#ffffffb0;
+    font:500 .64rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:.7rem 1rem;border-radius:999px;cursor:pointer;transition:all .3s}
+  .ctrl:hover{color:#fff;border-color:#ffffff80}
+  #sound{left:26px} #replay{left:146px} #skip{right:26px}
+  #intro.out{animation:out .9s ease forwards}
+  @keyframes out{to{opacity:0;visibility:hidden}}
+
+  /* ================= SITE ================= */
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  #home{position:relative;font-size:16px;line-height:1.65;color:#d9d2c4}
+  #home a{color:inherit}
+  .wrap{width:min(1240px,90vw);margin:0 auto}
+  .kicker{font:600 .7rem/1.7 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  .kicker b{font-weight:500;color:var(--muted);margin-right:.9em}
+  h2.h{font:400 clamp(2.2rem,4.6vw,3.6rem)/1.05 var(--serif);color:var(--paper);margin:.9rem 0 0;letter-spacing:.005em}
+  h2.h em{font-style:italic;font-weight:500;color:var(--gold-2)}
+  section.s{padding:clamp(3.6rem,7vw,5.6rem) 0;border-top:1px solid #ffffff12}
+  .s-head{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;align-items:end;margin-bottom:2.4rem}
+  .s-head p{color:var(--muted);max-width:46ch}
+
+  /* nav */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+  .nav.solid{background:rgba(10,9,8,.86);backdrop-filter:blur(10px);border-color:#ffffff12}
+  .nav .wrap{display:flex;align-items:center;gap:2rem;height:72px}
+  .logo{font:500 1.35rem/1 var(--serif);letter-spacing:.04em;text-decoration:none;margin-right:auto}
+  .logo span{color:var(--gold)}
+  .nav ul{display:flex;gap:1.8rem;list-style:none}
+  .nav ul a{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:#bdb5a6;transition:color .25s}
+  .nav ul a:hover{color:var(--gold-2)}
+  .btn{display:inline-flex;align-items:center;gap:.7em;font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
+    text-decoration:none;padding:.95rem 1.4rem;border:1px solid var(--gold);color:var(--gold-2);border-radius:999px;transition:all .3s;white-space:nowrap}
+  .btn:hover{background:var(--gold);color:var(--ink)}
+  #home .btn.fill{background:var(--gold);color:var(--ink)}
+  #home .btn.fill:hover{background:var(--gold-2)}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 4.5rem;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;right:-12vw;top:8vh;width:60vw;height:60vw;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,169,106,.09),transparent 62%);pointer-events:none}
+  .hero .statement{font:400 clamp(2.7rem,5.6vw,5.4rem)/1 var(--serif);color:var(--paper);letter-spacing:-.01em;margin:1.3rem 0 0}
+  .hero .statement em{font-style:italic;font-weight:600;color:var(--gold-2)}
+  .hero-foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(2rem,4vw,3.6rem);align-items:center;margin-top:clamp(2rem,5vh,3.4rem)}
+  .oval{position:relative;width:clamp(170px,15vw,220px);aspect-ratio:4/5;flex:none}
+  .oval .pic{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#1a1714}
+  .oval img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;
+    filter:grayscale(1) contrast(1.06);transform:scale(1.02);transition:filter .8s}
+  .oval:hover img{filter:grayscale(0)}
+  .oval:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(201,169,106,.5);pointer-events:none}
+  .lead{font:500 clamp(1.35rem,1.75vw,1.7rem)/1.3 var(--serif);color:var(--paper);max-width:46ch}
+  .lead em{font-style:italic;font-weight:600;color:var(--gold-2)}
+  .hero-foot .intro{margin-top:1.1rem;max-width:60ch;color:#bfb7a8;font-size:1rem}
+  .hero-foot .intro strong{color:var(--paper);font-weight:500}
+  .facts{display:grid;grid-template-columns:auto auto;gap:.85rem 1.2rem;align-content:center;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;
+    padding-left:clamp(1.4rem,2.4vw,2.2rem);border-left:1px solid #ffffff17;width:330px}
+  .facts dt{font-weight:600;color:var(--gold)}
+  .facts dd{color:#b3ab9d}
+  /* headline lines rise into place once the visitor enters */
+  .statement .ln{display:block;overflow:hidden;padding-bottom:.1em}
+  .statement .ln > span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.75,.15,1) .15s}
+  body.entered .statement .ln > span{transform:none}
+  .statement .ln + .ln > span{transition-delay:.3s}
+  .scroll{position:absolute;left:50%;bottom:22px;width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:drop 2.2s ease-in-out infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* practice */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff14;border-left:1px solid #ffffff14}
+  .card{padding:1.8rem 1.8rem 2rem;border-right:1px solid #ffffff14;border-bottom:1px solid #ffffff14;position:relative;transition:background .4s}
+  .card:hover{background:#ffffff05}
+  .card .no{font:italic 400 1rem/1 var(--serif);color:var(--gold)}
+  .card h3{font:500 1.7rem/1.1 var(--serif);color:var(--paper);margin:1rem 0 .6rem}
+  .card p{color:#a9a193;font-size:.93rem}
+  .card .tag{display:block;margin-top:1rem;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+
+  /* experience */
+  .roll{list-style:none;border-top:1px solid #ffffff14}
+  .roll > li{position:relative;display:grid;grid-template-columns:150px 1fr;gap:2rem;padding:1.7rem 0;border-bottom:1px solid #ffffff14}
+  .roll .when{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.9}
+  .roll .when b{display:block;color:var(--gold);font-weight:600}
+  .roll h3{font:500 1.75rem/1.15 var(--serif);color:var(--paper)}
+  .roll h3 small{font:400 .74rem/1 var(--sans);letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-left:.6rem;white-space:nowrap}
+  .roll ul{list-style:none;margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:.55rem 2.2rem}
+  .roll ul li{position:relative;padding-left:1.1rem;color:#b4ac9e;font-size:.92rem;line-height:1.55}
+  .roll ul li:before{content:"";position:absolute;left:0;top:.75em;width:6px;height:1px;background:var(--gold)}
+
+  /* milestones */
+  .wins{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  .win{border:1px solid #ffffff14;border-radius:4px;padding:1.8rem 1.5rem;display:flex;flex-direction:column;min-height:200px;background:linear-gradient(180deg,#ffffff06,transparent)}
+  .win .big{font:400 2.6rem/1 var(--serif);color:var(--gold-2)}
+  .win h3{font:500 1.2rem/1.25 var(--serif);color:var(--paper);margin:1rem 0 .5rem}
+  .win p{font-size:.84rem;color:#a39b8d;margin-top:auto}
+  .also{margin-top:2rem;color:var(--muted);font-size:.9rem}
+  .also span{color:#c9c1b2}
+
+  /* papers */
+  .papers{list-style:none;border-top:1px solid #ffffff14}
+  .papers li{display:grid;grid-template-columns:60px 1fr 150px;gap:2rem;align-items:baseline;padding:1.3rem 0;border-bottom:1px solid #ffffff14}
+  .papers .n{font:italic 1.1rem/1 var(--serif);color:var(--gold)}
+  .papers h3{font:400 1.45rem/1.3 var(--serif);color:var(--paper)}
+  .papers p{font-size:.86rem;color:#9d9587;margin-top:.35rem}
+  .papers .st{justify-self:end;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;padding:.5rem .8rem;border:1px solid #ffffff22;border-radius:999px;color:#bdb5a6;white-space:nowrap}
+  .papers .st.rev{border-color:#c9a96a99;color:var(--gold-2);font-weight:600}
+
+  /* record */
+  .record{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+  .record h3{font:600 .7rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);padding-bottom:1rem;border-bottom:1px solid #ffffff14;margin-bottom:1.2rem}
+  .record dl dt{font:500 1.15rem/1.3 var(--serif);color:var(--paper)}
+  .record dl dd{font-size:.85rem;color:#9d9587;margin:.15rem 0 .9rem}
+
+  /* contact */
+  .contact{position:relative;overflow:hidden;min-height:min(92vh,760px);display:flex;align-items:center;padding:clamp(4.5rem,9vw,6.5rem) 0;border-top:1px solid #ffffff12}
+  .contact .bg{position:absolute;inset:0;background:url(assets/photos/4.webp) 78% 28%/cover no-repeat;
+    filter:saturate(1.05) contrast(1.04) brightness(.95);transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+  .contact.in .bg{transform:none}
+  /* ink only where the words sit, so the photo stays bright and in colour on the right */
+  .contact .bg:after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,var(--ink) 0%,rgba(10,9,8,.93) 30%,rgba(10,9,8,.55) 48%,rgba(10,9,8,0) 66%),
+               linear-gradient(0deg,rgba(10,9,8,.7),transparent 22%),linear-gradient(180deg,rgba(10,9,8,.55),transparent 16%)}
+  .contact .wrap{position:relative;width:min(1240px,90vw)}
+  .contact-copy{max-width:640px}
+  .contact h2{font:400 clamp(3rem,7vw,6rem)/.95 var(--serif);color:var(--paper);max-width:11ch;margin:1.1rem 0 1.6rem}
+  .contact h2 em{color:var(--gold-2);font-weight:500}
+  .contact p{max-width:46ch;color:#bdb5a6;margin-bottom:2.2rem}
+  .links{display:flex;flex-wrap:wrap;gap:1rem}
+  /* experience with portrait */
+  .exp{display:grid;grid-template-columns:minmax(220px,290px) 1fr;gap:clamp(2rem,4vw,3.5rem);align-items:start}
+  .exp-pic{position:sticky;top:96px;margin:0}
+  .exp-pic img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px;filter:grayscale(.15) contrast(1.04)}
+  .exp-pic figcaption{margin-top:.8rem;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .exp-pic figcaption:before{content:"";display:inline-block;width:22px;height:1px;background:var(--gold);vertical-align:middle;margin-right:.7rem}
+
+  /* photo reveal: a curtain lifts off the image, which settles from a slight zoom */
+  .reveal-img{overflow:hidden}
+  .reveal-img img{clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1),transform 1.8s cubic-bezier(.2,.7,.2,1)}
+  .reveal-img.in img{clip-path:inset(0 0 0 0);transform:none}
+
+  /* a short gold rule draws under each experience entry; cards get a gold top edge on hover */
+  .roll > li:after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:18%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .25s}
+  .roll > li.in:after{transform:scaleX(1)}
+  .card:before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+  .card:hover:before{transform:scaleX(1)}
+
+  /* reading progress along the bottom of the nav */
+  .progress{position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal-img img{clip-path:none;transform:none;transition:none}
+    .statement .ln > span{transform:none;transition:none}
+  }
+
+  footer{padding:2.2rem 0;border-top:1px solid #ffffff12;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#7d766b}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--gold-2)}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  @media (max-width:1000px){
+    .nav ul{display:none}
+    .cards{grid-template-columns:1fr 1fr}
+    .wins{grid-template-columns:1fr 1fr}
+    .record{grid-template-columns:1fr 1fr}
+    .s-head{grid-template-columns:1fr;gap:1rem}
+    .hero-foot{grid-template-columns:auto minmax(0,1fr)}
+    .facts{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid #ffffff17;padding-top:1.4rem;width:auto}
+    .exp{grid-template-columns:1fr}
+    .exp-pic{position:relative;top:0;max-width:320px}
+  }
+  @media (max-width:640px){
+    .nav .btn{padding:.75rem 1rem;font-size:.62rem}
+    .hero{padding-top:100px}
+    .hero .statement br{display:none}
+    .hero .statement em{white-space:nowrap}
+    .hero-foot{grid-template-columns:1fr;gap:1.8rem}
+    .oval{width:170px;margin-left:9px}
+    .exp-pic{max-width:none}
+    .exp-pic img{aspect-ratio:4/3;object-position:50% 22%}
+    .contact{min-height:auto;padding:0 0 3.5rem;flex-direction:column;align-items:stretch}
+    .contact .bg{position:relative;inset:auto;height:62vw;max-height:340px;background-position:50% 25%;transform:none}
+    .contact .bg:after{background:linear-gradient(0deg,var(--ink),transparent 45%)}
+    .contact .wrap{margin-top:-2.2rem}
+    .cards,.wins,.record{grid-template-columns:1fr}
+    .roll > li{grid-template-columns:1fr;gap:.8rem}
+    .roll ul{grid-template-columns:1fr}
+    .roll h3 small{display:block;margin:.6rem 0 0}
+    .papers li{grid-template-columns:36px 1fr;gap:1rem}
+    .papers .st{grid-column:2;justify-self:start}
+  }
+
+  /* ================= MOBILE ================= */
+  @media (max-width:760px){
+    :root{--stage:min(92vw,52vh)}
+    .layout{grid-template-columns:1fr;grid-template-rows:56% 44%}
+    .copy{padding:0 6vw 3rem;align-self:start;text-align:center}
+    .name{font-size:clamp(2.2rem,11vw,3rem);margin:.7rem 0 .9rem}
+    .rule{margin:0 auto}
+    .sub{font-size:.7rem;letter-spacing:.12em;margin-top:.8rem}
+    .areas{justify-content:center;margin:1.1rem auto 0}
+    .areas li{font-size:.68rem;padding:.45rem .65rem}
+    .honour{font-size:.92rem;margin-top:1rem}
+    .enter{margin-top:1.3rem}
+    .label,.leaders,.dot{display:none}
+    #caption{display:block}
+    #matter{top:10vh}
+    #gavelRig{left:50%;top:auto;bottom:-20px;transform:translateX(-50%) scale(.7);transform-origin:center bottom}
+    .ctrl{bottom:auto;top:16px;padding:.55rem .8rem}
+    #sound{left:12px} #replay{left:132px} #skip{right:12px}
+  }
+</style>
+</head>
+<body>
+
+<section id="intro" aria-label="Intro">
+  <div id="matter">In the matter of<em>the making of an advocate</em></div>
+  <div id="caption"></div>
+
+  <div class="layout">
+    <div class="stage-col">
+      <div id="stage" aria-hidden="true">
+        <div class="halo"></div>
+        <!-- pieces + labels are injected by script -->
+        <div class="sheen"></div>
+      </div>
+    </div>
+
+    <div class="copy">
+      <div id="gavelRig" aria-hidden="true">
+        <svg id="block" viewBox="0 0 150 46">
+          <defs>
+            <linearGradient id="wb" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7a4a26"/><stop offset=".45" stop-color="#4c2a14"/><stop offset="1" stop-color="#1e1007"/>
+            </linearGradient>
+            <linearGradient id="wt" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5b3519"/><stop offset=".5" stop-color="#9a6537"/><stop offset="1" stop-color="#4a2a13"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="75" cy="36" rx="74" ry="9" fill="#000" opacity=".5"/>
+          <path d="M4 16 L146 16 L146 30 Q75 44 4 30 Z" fill="url(#wb)"/>
+          <ellipse cx="75" cy="16" rx="71" ry="9" fill="url(#wt)"/>
+          <ellipse cx="75" cy="16" rx="54" ry="6" fill="none" stroke="#c48a52" stroke-opacity=".35"/>
+        </svg>
+        <svg id="gavel" viewBox="0 0 250 90">
+          <defs>
+            <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2a1608"/><stop offset=".3" stop-color="#8a5530"/><stop offset=".45" stop-color="#b98450"/><stop offset=".62" stop-color="#6e4020"/><stop offset="1" stop-color="#1e1006"/>
+            </linearGradient>
+            <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9a6537"/><stop offset=".5" stop-color="#5b3519"/><stop offset="1" stop-color="#2a1608"/>
+            </linearGradient>
+          </defs>
+          <!-- handle -->
+          <path d="M92 40 L232 37 Q240 37 240 45 Q240 53 232 53 L92 50 Z" fill="url(#gs)"/>
+          <rect x="150" y="38.5" width="6" height="13" rx="2" fill="#c9a96a" opacity=".85"/>
+          <!-- head -->
+          <rect x="20" y="6" width="80" height="78" rx="10" fill="url(#gh)"/>
+          <rect x="14" y="4" width="10" height="82" rx="4" fill="url(#gh)"/>
+          <rect x="96" y="4" width="10" height="82" rx="4" fill="url(#gh)"/>
+          <rect x="38" y="6" width="5" height="78" fill="#c9a96a" opacity=".8"/>
+          <rect x="77" y="6" width="5" height="78" fill="#c9a96a" opacity=".8"/>
+          <rect x="22" y="10" width="76" height="8" rx="4" fill="#fff" opacity=".08"/>
+        </svg>
+        <div id="ring"></div>
+      </div>
+
+      <div class="eyebrow">Advocate in the making</div>
+      <h1 class="name" id="name">K. Aniruthan</h1>
+      <div class="rule"></div>
+      <p class="sub">B.A. LL.B. &nbsp;·&nbsp; VIT School of Law, Chennai</p>
+      <ul class="areas">
+        <li>Corporate &amp; Commercial</li>
+        <li>Insolvency &amp; Bankruptcy</li>
+        <li>Securities Law</li>
+        <li>Competition Law</li>
+        <li>TMT</li>
+        <li>Arbitration</li>
+      </ul>
+      <p class="honour">Best Memorial &amp; Second Runner-Up — 2nd NUALS CCI National Moot</p>
+      <button class="enter" id="enter">Enter</button>
+    </div>
+  </div>
+
+  <div id="flash"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <button class="ctrl" id="sound" aria-pressed="false">Sound off</button>
+  <button class="ctrl" id="replay">Replay</button>
+  <button class="ctrl" id="skip">Skip intro</button>
+</section>
+
+<main id="home">
+  <nav class="nav" id="nav">
+    <div class="progress" id="progress"></div>
+    <div class="wrap">
+      <a class="logo" href="#top">K<span>.</span> Aniruthan</a>
+      <ul>
+        <li><a href="#practice">Practice</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#milestones">Milestones</a></li>
+        <li><a href="#papers">Ink &amp; Papers</a></li>
+        <li><a href="#record">Record</a></li>
+      </ul>
+      <a class="btn" href="#contact">Work with me</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="kicker rv">B.A. LL.B. &nbsp;·&nbsp; VIT School of Law, Chennai</div>
+      <h1 class="statement"><span class="ln"><span>Where the <em>balance sheet</em></span></span> <span class="ln"><span>meets the bench.</span></span></h1>
+      <div class="hero-foot">
+        <div class="oval rv"><div class="pic"><img src="assets/photos/about.webp" alt="K. Aniruthan" width="720" height="899"></div></div>
+        <div class="rv">
+          <p class="lead">Four years into the law, my work has followed one thread: how companies are <em>built</em>, how they are <em>regulated</em>, and how they are <em>resolved</em> when they fail.</p>
+          <p class="intro">I'm <strong>K. Aniruthan</strong>, a fourth-year B.A. LL.B. candidate. That thread has run through the forums where corporate disputes are decided: original applications before the Debt Recovery Tribunals, filings before the NCLT, and the enforcement of an arbitral award between India and the Netherlands at Fox Mandal &amp; Associates. It has held up in the moot court as well, with the Best Memorial at the NUALS CCI National Moot and a resolution plan selected at the CNLU CIRP Simulation. I now look to build on it in insolvency, securities, competition, TMT and general corporate practice.</p>
+        </div>
+        <dl class="facts rv">
+          <dt>Based</dt><dd>Chennai · open to relocation</dd>
+          <dt>Batch</dt><dd>2023 – 2028</dd>
+          <dt>Member</dt><dd>SIAC YM · LCIA YIAG</dd>
+          <dt>Committee</dt><dd>Student Member, Alumni, Placement &amp; Internship Committee, VITSOL</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="scroll" aria-hidden="true"></div>
+  </header>
+
+  <!-- PRACTICE -->
+  <section class="s" id="practice">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="rv"><div class="kicker"><b>01</b>Areas of interest</div><h2 class="h">The law I <em>keep returning to</em>.</h2></div>
+        <p class="rv">Each of these began as a moot, a research paper or an internship file, and stayed because the questions kept getting harder.</p>
+      </div>
+      <div class="cards">
+        <article class="card rv"><span class="no">i.</span><h3>Insolvency &amp; Bankruptcy</h3><p>IBC, 2016 in practice: DRT original applications, NCLT filings, and how statutory dues like EPF rank against the resolution process.</p><span class="tag">CNLU CIRP Simulation · Top 24</span></article>
+        <article class="card rv"><span class="no">ii.</span><h3>Securities Law</h3><p>Market regulation, differential voting rights and disclosure. Formally trained through an advanced certificate from DNLU.</p><span class="tag">DNLU Advanced Certificate</span></article>
+        <article class="card rv"><span class="no">iii.</span><h3>Competition Law</h3><p>Abuse of dominance and market analysis under the Competition Act, argued at the national level.</p><span class="tag">Best Memorial · NUALS CCI Moot</span></article>
+        <article class="card rv"><span class="no">iv.</span><h3>TMT</h3><p>Technology, media and telecom, where regulation is still catching up. Studied agentic AI and its use in legal practice.</p><span class="tag">Legal technology</span></article>
+        <article class="card rv"><span class="no">v.</span><h3>General Corporate</h3><p>Demergers before the NCLT, director disqualification, LLP and CSR compliance, and RBI regulatory notes.</p><span class="tag">Fox Mandal &amp; Associates</span></article>
+        <article class="card rv"><span class="no">vi.</span><h3>Arbitration</h3><p>Enforcement of foreign awards (India and the Netherlands), institutional rules, and international moot practice.</p><span class="tag">SIAC YM · LCIA YIAG</span></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="s" id="experience">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="rv"><div class="kicker"><b>02</b>Experience</div><h2 class="h">Chambers, firms <em>&amp; tribunals</em>.</h2></div>
+        <p class="rv">Five internships across a full-service firm, trial chambers, a specialist insurance practice and a recovery-focused litigation office.</p>
+      </div>
+      <div class="exp">
+        <figure class="exp-pic reveal-img"><img src="assets/photos/exp.webp" alt="K. Aniruthan at VIT School of Law" loading="lazy" width="720" height="900"><figcaption>VIT School of Law, Chennai</figcaption></figure>
+      <ol class="roll">
+        <li class="rv">
+          <div class="when"><b>Jun – Jul 2026</b>Chennai</div>
+          <div><h3>Fox Mandal &amp; Associates <small>Corporate</small></h3>
+            <ul>
+              <li>Researched enforcement of an arbitral award between India and the Netherlands</li>
+              <li>Analysed the Vedanta demerger and its NCLT proceedings</li>
+              <li>Notes on director disqualification, LLP, CSR and RBI regulation</li>
+              <li>Drafted under the PMLA; worked on capital gains and US FAR clauses</li>
+              <li>Wrote on differential voting rights and the new Labour Codes</li>
+              <li>Studied agentic AI and its use in legal practice</li>
+            </ul></div>
+        </li>
+        <li class="rv">
+          <div class="when"><b>May – Jun 2026</b>Tiruchengode</div>
+          <div><h3>Office of Adv. S. Karthikeyan <small>Civil litigation</small></h3>
+            <ul>
+              <li>Drafted plaints, written statements and interlocutory applications</li>
+              <li>Prepared injunction and stay petitions, legal notices and affidavits</li>
+              <li>Observed trial proceedings from filing to arguments</li>
+            </ul></div>
+        </li>
+        <li class="rv">
+          <div class="when"><b>Jul – Oct 2025</b>Remote</div>
+          <div><h3>The Insurance Lawyer Group <small>Insurance</small></h3>
+            <ul>
+              <li>Researched IRDAI regulation and insurance fraud</li>
+              <li>Drafted consumer complaints against insurers</li>
+              <li>Scripted short explainers making insurance law accessible</li>
+            </ul></div>
+        </li>
+        <li class="rv">
+          <div class="when"><b>Jun – Jul 2025</b>Chennai</div>
+          <div><h3>Wise &amp; Worth Advocates <small>Recovery &amp; insolvency</small></h3>
+            <ul>
+              <li>Worked on original applications before DRT-II and DRT-III</li>
+              <li>Assisted with NCLT and DRT filings</li>
+              <li>Researched the EPF Act against the IBC on priority of dues</li>
+              <li>Followed matters at the NCLT, NCLAT, DRT, DRAT and Madras High Court</li>
+            </ul></div>
+        </li>
+        <li class="rv">
+          <div class="when"><b>Jun 2024</b>Coimbatore</div>
+          <div><h3>R. Ponkupraj, Advocate <small>Litigation</small></h3>
+            <ul>
+              <li>Assisted on criminal, family and insolvency matters</li>
+            </ul></div>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILESTONES -->
+  <section class="s" id="milestones">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="rv"><div class="kicker"><b>03</b>Milestones</div><h2 class="h">On the <em>record</em>.</h2></div>
+        <p class="rv">Moots, mediations and simulations, mostly in the areas I want to practise in.</p>
+      </div>
+      <div class="wins">
+        <div class="win rv"><div class="big">Best Memorial</div><h3>&amp; Second Runner-Up</h3><p>2nd NUALS CCI National Moot Court Competition</p></div>
+        <div class="win rv"><div class="big">Top 24</div><h3>Resolution plan selected</h3><p>CNLU CIRP Simulation</p></div>
+        <div class="win rv"><div class="big">Best Presenter</div><h3>Legal Aid Competition</h3><p>UPES Vidhiutsav, 2025</p></div>
+        <div class="win rv"><div class="big">Quarterfinalist</div><h3>National Mediation Competition</h3><p>NUALS</p></div>
+      </div>
+      <p class="also rv">Also argued at <span>Accordia Arbitration International Moot</span>, <span>Reva International Moot</span> and the <span>KLA Negotiation Competition</span>.</p>
+    </div>
+  </section>
+
+  <!-- PAPERS -->
+  <section class="s" id="papers">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="rv"><div class="kicker"><b>04</b>Ink &amp; Papers</div><h2 class="h">Research in <em>progress</em>.</h2></div>
+        <p class="rv">Questions picked up in practice and taken further on paper.</p>
+      </div>
+      <ol class="papers">
+        <li class="rv"><span class="n">01</span><div><h3>Foreign exchange fluctuations and capital gains</h3><p>The Income-Tax Act, 2025 read against the Canadian approach.</p></div><span class="st rev">Under review</span></li>
+        <li class="rv"><span class="n">02</span><div><h3>The Finance Commission and administrative fairness</h3><p>An empirical study conducted at VIT Chennai.</p></div><span class="st rev">Under review</span></li>
+        <li class="rv"><span class="n">03</span><div><h3>Recovering EPF dues from insolvent entities</h3><p>Where social-security dues stand in the IBC waterfall.</p></div><span class="st">Ongoing</span></li>
+        <li class="rv"><span class="n">04</span><div><h3>Shell companies and beneficial ownership</h3><p>Piercing the corporate veil under the Companies Act, 2013.</p></div><span class="st">Ongoing</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- RECORD -->
+  <section class="s" id="record">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="rv"><div class="kicker"><b>05</b>The record</div><h2 class="h">Education, <em>memberships</em> &amp; service.</h2></div>
+      </div>
+      <div class="record">
+        <div class="rv">
+          <h3>Education</h3>
+          <dl>
+            <dt>VIT School of Law, Chennai</dt><dd>B.A. LL.B. · 2023 – 2028</dd>
+            <dt>Kendriya Vidyalaya, Coimbatore</dt><dd>Senior Secondary, Commerce · 2023</dd>
+          </dl>
+          <h3 style="margin-top:2rem">Certifications</h3>
+          <dl>
+            <dt>Advanced Contract Drafting &amp; Commercial Contracts</dt><dd>ICSI · 2026</dd>
+            <dt>Advanced Certificate in Securities Law</dt><dd>DNLU · 2025</dd>
+          </dl>
+        </div>
+        <div class="rv">
+          <h3>Memberships</h3>
+          <dl>
+            <dt>SIAC Young Members</dt><dd>Singapore International Arbitration Centre</dd>
+            <dt>LCIA Young International Arbitration Group</dt><dd>Member · 2026 –</dd>
+          </dl>
+          <h3 style="margin-top:2rem">Languages</h3>
+          <dl>
+            <dt>Tamil · English</dt><dd>Fluent</dd>
+            <dt>Hindi · German</dt><dd>Limited · Elementary</dd>
+          </dl>
+        </div>
+        <div class="rv">
+          <h3>Leadership</h3>
+          <dl>
+            <dt>Overall Student Coordinator</dt><dd>International Conference on Environmental Law, 2025, presided over by Judge L. N. Caldeira Brant, ICJ</dd>
+            <dt>Head of Marketing, VITSOL Moot 2026</dt><dd>A record 45 participating teams</dd>
+            <dt>Placement &amp; Internship Committee</dt><dd>VIT School of Law</dd>
+            <dt>Executive, ADR Committee</dt><dd>Co-Convenor, Sustainability Committee</dd>
+            <dt>Student Coordinator, IPR Conference 2025</dt><dd>USG Delegate Affairs, 8th Vitness Leadership Summit</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="contact-copy">
+        <div class="kicker rv"><b>06</b>Contact</div>
+        <h2 class="rv">Let's work <em>together</em>.</h2>
+        <p class="rv">Open to internships, research collaborations and conversations about corporate, insolvency and securities practice.</p>
+        <div class="links rv">
+          <a class="btn fill" href="mailto:aniruthaniyengar@gmail.com">aniruthaniyengar@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/aniruthan-k-3b7a36281/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 K. Aniruthan</span>
+      <span>B.A. LL.B. · VIT School of Law, Chennai</span>
+      <span><a href="#" id="replayIntro">Replay intro</a> &nbsp;·&nbsp; <a href="#top">Back to top ↑</a></span>
+    </div>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+(() => {
+  /* ---------- the photo, cut into pieces (coords in the 640×634 crop) ---------- */
+  const W = 640, H = 634, X0 = 220, Y0 = 60;
+  const V = {
+    A:[220,300], B:[440,300], C:[462,292], D:[525,335], E:[585,268], F:[600,300], G:[860,300],
+    H:[400,345], I:[650,345], J:[475,420], K:[560,420], L:[505,550], M:[330,470], N:[720,470],
+    P:[400,560], Q:[620,560], R:[300,694], S:[760,694], T:[220,694], U:[860,694], Vb:[505,694],
+    TL:[220,60], TR:[860,60]
+  };
+  // order = the order they fly in; each carries an exhibit from the résumé
+  // side/ly = where its label sits (alternating sides, evenly spaced, so labels never collide)
+  const PIECES = [
+    { id:'shirt',  pts:'B C D E F K L J', side:'right', ly:18, ex:'A', t:'Legal Research',         s:'Research memoranda · Legal technology' },
+    { id:'lapelL', pts:'B J L H',         side:'left',  ly:25, ex:'B', t:'Corporate & Commercial', s:'Company law · Demergers before the NCLT' },
+    { id:'lapelR', pts:'F I L K',         side:'right', ly:32, ex:'C', t:'Securities Regulation',  s:'Advanced Certificate, DNLU' },
+    { id:'sleeveL',pts:'A B H M R T',     side:'left',  ly:39, ex:'D', t:'Arbitration',            s:'Award enforcement · SIAC & LCIA YIAG' },
+    { id:'sleeveR',pts:'F G U S N I',     side:'right', ly:46, ex:'E', t:'Competition Law',        s:'Best Memorial · NUALS CCI Moot' },
+    { id:'panelL', pts:'H L P M',         side:'left',  ly:53, ex:'F', t:'Insolvency',             s:'IBC, 2016 · CIRP Simulation, Top 24' },
+    { id:'panelR', pts:'I N Q L',         side:'right', ly:60, ex:'G', t:'Tribunals',              s:'NCLT · NCLAT · DRT · DRAT' },
+    { id:'cuffL',  pts:'M P Vb R',        side:'left',  ly:67, ex:'H', t:'Pleadings',              s:'Plaints · Interlocutory applications' },
+    { id:'cuffR',  pts:'N S Vb Q',        side:'right', ly:74, ex:'I', t:'Regulatory Compliance',  s:'RBI · LLP · CSR · PMLA' },
+    { id:'buttons',pts:'P L Q Vb',        side:'left',  ly:81, ex:'J', t:'Contract Drafting',      s:'ICSI · Commercial contracts' },
+  ];
+
+  const stage = document.getElementById('stage');
+  const sheen = stage.querySelector('.sheen');
+  // the sheen is masked to the photo's silhouette; browsers block that mask on file:// pages, so only use it when served
+  if (location.protocol.startsWith('http')) {
+    sheen.style.webkitMask = sheen.style.mask = 'url(assets/photos/suit.webp) center/100% 100%';
+  } else { sheen.style.display = 'none'; }
+  const pct = ([x,y]) => [ (x-X0)/W*100, (y-Y0)/H*100 ];
+  const poly = keys => keys.split(' ').map(k => pct(V[k]).map(n => n.toFixed(2)+'%').join(' ')).join(',');
+  const centroid = keys => {
+    const p = keys.split(' ').map(k => pct(V[k]));
+    return [p.reduce((a,b)=>a+b[0],0)/p.length, p.reduce((a,b)=>a+b[1],0)/p.length];
+  };
+
+  const make = (def, z) => {
+    const el = document.createElement('div');
+    el.className = 'piece'; el.dataset.id = def.id;
+    el.style.clipPath = `polygon(${poly(def.pts)})`;
+    el.style.zIndex = z;
+    stage.insertBefore(el, sheen);
+    return el;
+  };
+  const pieceEls = PIECES.map((p,i) => make(p, 2 + i));
+
+  // shadow + voxel reveal of the whole photo (no separate head piece)
+  const VOX = 28;
+  const VOXMAP = '0000000000111110000000000000000000000111111100000000000000000000011111111000000000000000000001111111100000000000000000000111111110000000000000000000011111111000000000000000000001111111100000000000000000000111111110000000000000000000001111111000000000000000000000111111100000000000000000000111111111111000000000000111111111111111111100000000111111111111111111110000000011111111111111111111000000001111111111111111111110000001111111111111111111111000000111111111111111111111110000111111111111111111111111000011111111111111111111111100011111111111111111111111111001111111111111111111111111101111111111111111111111111110111111111111111111111111111111111111111111111111111111110111111111111111111111111110001111111111111111111111110000000111111111111111111000000000111111111111111111100000';
+  const shadowFig = document.createElement('div'); shadowFig.className = 'fig shadow';
+  const fullFig = document.createElement('div'); fullFig.className = 'fig full';
+  const voxBox = document.createElement('div'); voxBox.className = 'voxels';
+  const scan = document.createElement('div'); scan.className = 'scan';
+  const voxels = [];
+  for (let r = 0; r < VOX; r++) for (let c = 0; c < VOX; c++) {
+    if (VOXMAP[r * VOX + c] !== '1') continue;
+    const v = document.createElement('div'); v.className = 'vx';
+    v.style.left = (c / VOX * 100) + '%'; v.style.top = (r / VOX * 100) + '%';
+    v.style.width = v.style.height = `calc(${100 / VOX}% + 1px)`;
+    v.style.backgroundSize = `${VOX * 100}% ${VOX * 100}%`;
+    v.style.backgroundPosition = `${c / (VOX - 1) * 100}% ${r / (VOX - 1) * 100}%`;
+    v.dataset.r = r; v.dataset.c = c;
+    voxBox.append(v); voxels.push(v);
+  }
+  stage.insertBefore(shadowFig, sheen); stage.insertBefore(voxBox, sheen);
+  stage.insertBefore(scan, sheen); stage.insertBefore(fullFig, sheen);
+
+  // side labels with angled gold leader lines (desktop)
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const leaders = document.createElementNS(SVGNS, 'svg');
+  leaders.setAttribute('class', 'leaders'); leaders.setAttribute('viewBox', '0 0 100 100');
+  leaders.setAttribute('preserveAspectRatio', 'none');
+  stage.append(leaders);
+  const labels = PIECES.map(p => {
+    const [cx, cy] = centroid(p.pts);
+    const side = p.side;
+    const lab = document.createElement('div');
+    lab.className = `label ${side}`;
+    lab.innerHTML = `<span class="ex">Exhibit ${p.ex}</span><span class="t">${p.t}</span><span class="s">${p.s}</span>`;
+    lab.style.top = p.ly + '%';
+    lab.style[side === 'left' ? 'right' : 'left'] = 'calc(100% + 9%)';
+    // elbow: from label edge → horizontal stub → angled into the piece
+    const ex = side === 'left' ? -7 : 107, kx = side === 'left' ? -1 : 101;
+    const line = document.createElementNS(SVGNS, 'polyline');
+    line.setAttribute('points', `${ex},${p.ly} ${kx},${p.ly} ${cx},${cy}`);
+    line.setAttribute('pathLength', '1');
+    leaders.append(line);
+    const dot = document.createElement('div');
+    dot.className = 'dot'; dot.style.left = cx + '%'; dot.style.top = cy + '%';
+    stage.append(lab, dot);
+    return { lab, line, dot };
+  });
+
+  /* ---------- name: split into letters ---------- */
+  const nameEl = document.getElementById('name');
+  nameEl.innerHTML = nameEl.textContent.trim().split(' ').map(w =>
+    `<span style="display:inline-block;white-space:nowrap">${[...w].map(c=>`<span class="ch">${c}</span>`).join('')}</span>`
+  ).join(' ');
+
+  /* ---------- sound (off until the visitor turns it on) ---------- */
+  let soundOn = false, actx = null;
+  const gavelAudio = new Audio('assets/audio/gavel.mp3'); gavelAudio.preload = 'auto';
+  const whoosh = (dur = .45, gain = .16) => {
+    if (!soundOn) return;
+    actx ||= new (window.AudioContext || window.webkitAudioContext)();
+    const n = actx.sampleRate * dur, buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 1.6);
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.4;
+    bp.frequency.setValueAtTime(380, actx.currentTime); bp.frequency.exponentialRampToValueAtTime(2400, actx.currentTime + dur*.8);
+    const g = actx.createGain(); g.gain.setValueAtTime(0, actx.currentTime);
+    g.gain.linearRampToValueAtTime(gain, actx.currentTime + dur*.35); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + dur);
+    src.connect(bp).connect(g).connect(actx.destination); src.start();
+  };
+  const strikeSound = () => { if (soundOn) { gavelAudio.currentTime = 0; gavelAudio.play().catch(()=>{}); } };
+
+  /* ---------- timeline ---------- */
+  const mobile = matchMedia('(max-width:760px)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const capBox = document.getElementById('caption');
+  const caps = PIECES.map(p => {
+    const c = document.createElement('div'); c.className = 'c';
+    c.innerHTML = `<div class="ex">Exhibit ${p.ex}</div><div class="t">${p.t}</div><div class="s">${p.s}</div>`;
+    capBox.append(c); return c;
+  });
+
+  // stage starts centred on screen, then slides into its column after the strike
+  const stageShift = () => {
+    if (mobile) return 0;
+    const col = stage.parentElement.getBoundingClientRect();
+    return innerWidth / 2 - (col.left + col.width / 2);
+  };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  let tl;
+  const build = () => {
+    if (tl) tl.kill();
+    gsap.set(pieceEls, { opacity:0, x:0, y:0, rotation:0, scale:1, filter:'blur(0px) brightness(1)' });
+    gsap.set([shadowFig, fullFig, scan], { opacity:0, scale:1, filter: null });
+    voxels.forEach(v => {                       // head first, then down the figure, each block a little out of step
+      const r = +v.dataset.r, c = +v.dataset.c;
+      v.dataset.d = (r / VOX) * 1.25 + Math.abs(c - VOX / 2) / VOX * .25 + Math.random() * .3;
+    });
+    gsap.set(voxels, { opacity:0, scale:0, rotationX:()=>rnd(-70,70), rotationY:()=>rnd(-70,70), z:120 });
+    gsap.set(stage, { x: stageShift(), y: 0, scale: mobile ? 1 : 1.04 });
+    gsap.set(['.eyebrow','.sub','.areas li','.honour','.enter','#matter','#caption .c','#gavelRig','#ring','#flash',stage.querySelector('.halo'), sheen], { opacity:0 });
+    gsap.set('.name .ch', { opacity:0, y:'0.35em', filter:'blur(8px)' });
+    gsap.set('.rule', { scaleX:0 });
+    labels.forEach(({lab,line,dot}) => { gsap.set(lab, {opacity:0, y:'-50%', x:0}); gsap.set(line, {opacity:1, strokeDashoffset:1}); gsap.set(dot, {opacity:0, scale:0}); });
+    gsap.set('#gavel', { rotation:30, y:-30 });
+
+    tl = gsap.timeline({ defaults:{ ease:'power3.out' } });
+
+    // 1 — opening card
+    tl.to('#matter', { opacity:1, duration:1 }, 0.2)
+      .to(stage.querySelector('.halo'), { opacity:.6, duration:2 }, 0.4);
+
+    // 2 — the suit assembles, one exhibit at a time
+    const step = .52, start = 0.9;
+    PIECES.forEach((p, i) => {
+      const el = pieceEls[i], at = start + i * step;
+      const [cx] = centroid(p.pts);
+      const fromX = (cx < 50 ? -1 : 1) * rnd(260, 520) * (mobile ? .5 : 1);
+      tl.fromTo(el,
+          { opacity:0, x:fromX, y:rnd(-260, 220), rotation:rnd(-28, 28), scale:rnd(.82, 1.12), filter:'blur(6px) brightness(1.5)' },
+          { opacity:1, x:0, y:0, rotation:0, scale:1, filter:'blur(0px) brightness(1)', duration:.95, ease:'expo.out' }, at)
+        .call(() => whoosh(.42, .12), null, at);
+      if (mobile) {
+        tl.fromTo(caps[i], { opacity:0, y:8 }, { opacity:1, y:0, duration:.25, immediateRender:false }, at + .25)
+          .to(caps[i], { opacity:0, duration:.18 }, at + step + .02);
+      } else {
+        const { lab, line, dot } = labels[i];
+        tl.to(dot, { opacity:1, scale:1, duration:.3, ease:'back.out(3)' }, at + .55)
+          .to(line, { strokeDashoffset:0, duration:.45, ease:'power2.inOut' }, at + .55)
+          .fromTo(lab, { opacity:0, x: p.side === 'left' ? 14 : -14 }, { opacity:1, x:0, duration:.45 }, at + .8)
+          .to([lab, dot], { opacity:0, duration:.45, ease:'power1.in' }, at + 1.75)
+          .to(line, { strokeDashoffset:-1, duration:.45, ease:'power1.in' }, at + 1.75);
+      }
+    });
+    const built = start + PIECES.length * step + .55;
+
+    // 3 — suit complete: sheen, opening card leaves
+    tl.to('#matter', { opacity:0, duration:.6 }, built - .3)
+      .to(sheen, { opacity:1, duration:.2 }, built)
+      .fromTo(sheen, { backgroundPosition:'120% 0' }, { backgroundPosition:'-30% 0', duration:1.1, ease:'power2.inOut' }, built)
+      .to(sheen, { opacity:0, duration:.3 }, built + .9);
+
+    // 4 — slide the suit to its column; gavel swings in where the name will be
+    const g = built + .7;
+    tl.to(stage, { x:0, scale:1, duration:1.1, ease:'power3.inOut' }, g)
+      .to('#gavelRig', { opacity:1, duration:.35 }, g + .5)
+      .fromTo('#gavel', { rotation:30, y:-30 }, { rotation:48, y:-44, duration:.45, ease:'power2.out' }, g + .55)   // wind-up
+      .to('#gavel', { rotation:0, y:0, duration:.17, ease:'power4.in' }, g + 1.05);                                   // strike
+    const hit = g + 1.22;
+    tl.call(strikeSound, null, hit - .02)
+      .to('#gavel', { keyframes:[{rotation:5,duration:.09},{rotation:0,duration:.12}] }, hit)
+      .fromTo('#ring', { opacity:.9, scaleX:1, scaleY:1 }, { opacity:0, scaleX:30, scaleY:7, duration:1.1, ease:'expo.out' }, hit)
+      .fromTo('#flash', { opacity:1 }, { opacity:0, duration:.7 }, hit)
+      .fromTo('#intro .layout', { y:0 }, { keyframes:[{y:7,duration:.05},{y:-4,duration:.06},{y:2,duration:.06},{y:0,duration:.08}] }, hit)
+      .to('#gavelRig', { opacity:0, y:-10, duration:.5, ease:'power2.in' }, hit + .45);
+
+    // 5 — the name, struck into place
+    const nm = hit + .35;
+    tl.to('.eyebrow', { opacity:1, duration:.8 }, nm)
+      .to('.name .ch', { opacity:1, y:0, filter:'blur(0px)', duration:.8, stagger:.055, ease:'expo.out' }, nm + .1)
+      .to('.rule', { scaleX:1, duration:1.2, ease:'expo.out' }, nm + .7)
+      .to('.sub', { opacity:1, duration:.9 }, nm + .9);
+
+    // 6 — a shadow of the whole figure falls over the suit…
+    const face = nm + 1.4;
+    tl.fromTo(shadowFig, { opacity:0, scale:1.07, filter:'brightness(0) blur(16px)' },
+                         { opacity:.92, scale:1, filter:'brightness(0) blur(1px)', duration:.9, ease:'power2.out' }, face)
+      .to(stage.querySelector('.halo'), { opacity:1, duration:1.5 }, face)
+    // …then the complete photograph builds itself out of voxels, head first
+      .to(voxels, { opacity:1, scale:1, rotationX:0, rotationY:0, z:0, duration:.42, ease:'back.out(2.2)',
+                    stagger:(i, el) => +el.dataset.d }, face + .7)
+      .fromTo(scan, { top:'0%', opacity:0 }, { top:'100%', opacity:1, duration:1.9, ease:'power1.in' }, face + .7)
+      .to(scan, { opacity:0, duration:.3 }, face + 2.4)
+      .to(fullFig, { opacity:1, duration:.45, ease:'power1.inOut' }, face + 2.55)
+      .set([voxels, shadowFig].flat(), { opacity:0 }, face + 3.05)
+      .set(pieceEls, { opacity:0 }, face + 3.05)
+      .to('.areas li', { opacity:1, y:0, duration:.6, stagger:.08 }, face + 2.4)
+      .to('.honour', { opacity:1, duration:.9 }, face + 3.0)
+      .to('.enter', { opacity:1, duration:.8 }, face + 3.4);
+
+    window.introTL = tl;   // handy for previewing a single moment: introTL.pause(4.2)
+    if (reduce) tl.progress(1);
+  };
+
+  const finish = () => tl && tl.progress(1);
+  const leave = () => {
+    finish();
+    document.getElementById('intro').classList.add('out');
+    document.body.classList.add('entered');
+    sessionStorage.setItem('introSeen', '1');
+  };
+
+  if (!window.gsap) {                 // CDN failed: show the finished card, never trap the visitor
+    document.querySelector('.fig.full').style.opacity = 1;
+    document.querySelectorAll('.eyebrow,.sub,.areas li,.honour,.enter,.name .ch').forEach(e => e.style.opacity = 1);
+    document.querySelector('.rule').style.transform = 'none';
+  } else if (sessionStorage.getItem('introSeen')) {
+    document.getElementById('intro').remove(); document.body.classList.add('entered');
+    return;                           // returning visitor: no intro, nothing to wire up
+  } else {
+    const go = () => build();
+    const img = new Image(); img.onload = go; img.onerror = go; img.src = 'assets/photos/suit.webp';
+  }
+
+  document.getElementById('enter').addEventListener('click', leave);
+  document.getElementById('skip').addEventListener('click', leave);
+  document.getElementById('replay').addEventListener('click', () => build());
+  addEventListener('keydown', e => { if (e.key === 'Escape') leave(); });
+  const sb = document.getElementById('sound');
+  sb.addEventListener('click', () => {
+    soundOn = !soundOn;
+    sb.textContent = soundOn ? 'Sound on' : 'Sound off';
+    sb.setAttribute('aria-pressed', String(soundOn));
+    if (soundOn) { actx ||= new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); }
+  });
+  addEventListener('resize', () => { if (tl && tl.progress() === 1) gsap.set(stage, { x:0, scale:1 }); });
+})();
+</script>
+
+<script>
+(() => {   // site: sticky nav, scroll reveals, replay link
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (document.getElementById('intro')) scrollTo(0, 0);
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive:true }); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold:.12, rootMargin:'0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal-img, .roll > li, .contact').forEach(el => io.observe(el));
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+  }, { passive:true });
+  document.querySelectorAll('.rv').forEach((el, i) => {
+    const sib = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
+    el.style.transitionDelay = Math.min(sib.indexOf(el), 6) * 70 + 'ms';
+    io.observe(el);
+  });
+  // in-page links: glide to the section, then make sure we actually landed there
+  document.querySelectorAll('#home a[href^="#"]:not([href="#"])').forEach(a => a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href')); if (!t) return;
+    e.preventDefault(); history.replaceState(null, '', a.getAttribute('href'));
+    const y = () => t.getBoundingClientRect().top + scrollY - 72;
+    scrollTo({ top: y(), behavior: 'smooth' });
+    setTimeout(() => { if (Math.abs(t.getBoundingClientRect().top - 72) > 4) scrollTo({ top: y() }); }, 1400);
+  }));
+  document.getElementById('replayIntro').addEventListener('click', e => {
+    e.preventDefault(); sessionStorage.removeItem('introSeen'); scrollTo(0, 0); location.reload();
+  });
+})();
+</script>
+</body>
+</html>
