@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>K. Aniruthan — B.A. LL.B., VIT School of Law</title>
-<meta name="description" content="K. Aniruthan — fourth-year B.A. LL.B. student at VIT School of Law, Chennai. Corporate & Commercial Law, Arbitration, Competition, Insolvency, Securities.">
+<title>K. Aniruthan | B.A. LL.B., VIT School of Law</title>
+<meta name="description" content="K. Aniruthan, fourth-year B.A. LL.B. student at VIT School of Law, Chennai. Corporate & Commercial Law, Arbitration, Competition, Insolvency, Securities.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@
   .areas li{list-style:none;font:400 .76rem/1 var(--sans);letter-spacing:.06em;color:var(--paper);
     border:1px solid #c9a96a55;padding:.55rem .8rem;border-radius:999px;opacity:0}
   .honour{margin-top:1.5rem;font:italic 400 1.05rem/1.4 var(--serif);color:var(--gold-2);opacity:0}
-  .enter{margin-top:2.2rem;display:inline-flex;align-items:center;gap:.8rem;background:none;border:0;cursor:pointer;
+  .enter{margin-top:1.6rem;margin-left:-1rem;padding:1.1rem 1rem;display:inline-flex;align-items:center;gap:.8rem;background:none;border:0;cursor:pointer;   /* padding = bigger click area */
     font:500 .72rem/1 var(--sans);letter-spacing:.4em;text-transform:uppercase;color:var(--gold);opacity:0}
   .enter::after{content:"";width:46px;height:1px;background:var(--gold);transition:width .4s ease}
   .enter:hover::after{width:80px}
@@ -106,7 +106,7 @@
   .ctrl{position:absolute;z-index:20;top:24px;background:none;border:1px solid #ffffff2e;color:#ffffffb0;
     font:500 .64rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:.7rem 1rem;border-radius:999px;cursor:pointer;transition:all .3s}
   .ctrl:hover{color:#fff;border-color:#ffffff80}
-  #sound{left:26px} #replay{left:146px} #skip{right:26px}
+  #skip{right:26px}
   #intro.out{animation:out .9s ease forwards}
   @keyframes out{to{opacity:0;visibility:hidden}}
 
@@ -137,6 +137,7 @@
   .btn:hover{background:var(--gold);color:var(--ink)}
   #home .btn.fill{background:var(--gold);color:var(--ink)}
   #home .btn.fill:hover{background:var(--gold-2)}
+  .btn.mail{text-transform:none;letter-spacing:.03em;font-size:.86rem}   /* email reads as written */
 
   /* hero */
   .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 4.5rem;position:relative;overflow:hidden}
@@ -263,7 +264,12 @@
   @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
   @media (max-width:1000px){
-    .nav ul{display:none}
+    .nav .wrap{gap:1.2rem}                      /* same one-row menu, just tighter */
+    .nav ul{gap:1.1rem}
+    .nav ul a{font-size:.62rem;letter-spacing:.12em}
+    .nav .btn{padding:.7rem .9rem;font-size:.6rem;letter-spacing:.14em}
+    .logo{font-size:1.15rem;white-space:nowrap}
+    .nav ul a{white-space:nowrap}
     .cards{grid-template-columns:1fr 1fr}
     .wins{grid-template-columns:1fr 1fr}
     .record{grid-template-columns:1fr 1fr}
@@ -272,6 +278,14 @@
     .facts{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid #ffffff17;padding-top:1.4rem;width:auto}
     .exp{grid-template-columns:1fr}
     .exp-pic{position:relative;top:0;max-width:320px}
+  }
+  @media (max-width:800px){
+    .nav .wrap{gap:.8rem}
+    .nav ul{gap:.75rem}
+    .nav ul a{letter-spacing:.08em}
+  }
+  @media (max-width:680px){
+    .nav ul{display:none}                       /* phones: no room for the links */
   }
   @media (max-width:640px){
     .nav .btn{padding:.75rem 1rem;font-size:.62rem}
@@ -311,7 +325,7 @@
     #matter{top:10vh}
     #gavelRig{left:50%;top:auto;bottom:-20px;transform:translateX(-50%) scale(.7);transform-origin:center bottom}
     .ctrl{bottom:auto;top:16px;padding:.55rem .8rem}
-    #sound{left:12px} #replay{left:132px} #skip{right:12px}
+    #skip{right:12px}
   }
 </style>
 </head>
@@ -390,8 +404,6 @@
   <div class="vignette"></div>
   <div class="grain"></div>
 
-  <button class="ctrl" id="sound" aria-pressed="false">Sound off</button>
-  <button class="ctrl" id="replay">Replay</button>
   <button class="ctrl" id="skip">Skip intro</button>
 </section>
 
@@ -600,7 +612,7 @@
         <h2 class="rv">Let's work <em>together</em>.</h2>
         <p class="rv">Open to internships, research collaborations and conversations about corporate, insolvency and securities practice.</p>
         <div class="links rv">
-          <a class="btn fill" href="mailto:aniruthaniyengar@gmail.com">aniruthaniyengar@gmail.com</a>
+          <a class="btn fill mail" href="mailto:aniruthaniyengar@gmail.com">aniruthaniyengar@gmail.com</a>
           <a class="btn" href="https://www.linkedin.com/in/aniruthan-k-3b7a36281/" target="_blank" rel="noopener">LinkedIn ↗</a>
         </div>
       </div>
@@ -870,14 +882,10 @@
 
   document.getElementById('enter').addEventListener('click', leave);
   document.getElementById('skip').addEventListener('click', leave);
-  document.getElementById('replay').addEventListener('click', () => build());
-  addEventListener('keydown', e => { if (e.key === 'Escape') leave(); });
-  const sb = document.getElementById('sound');
-  sb.addEventListener('click', () => {
-    soundOn = !soundOn;
-    sb.textContent = soundOn ? 'Sound on' : 'Sound off';
-    sb.setAttribute('aria-pressed', String(soundOn));
-    if (soundOn) { actx ||= new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); }
+  addEventListener('keydown', e => {
+    const intro = document.getElementById('intro');
+    if (!intro || intro.classList.contains('out')) return;          // only while the intro is showing
+    if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); leave(); }
   });
   addEventListener('resize', () => { if (tl && tl.progress() === 1) gsap.set(stage, { x:0, scale:1 }); });
 })();
