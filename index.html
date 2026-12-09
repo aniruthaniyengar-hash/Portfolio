@@ -211,6 +211,13 @@
   .record h3{font:600 .7rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);padding-bottom:1rem;border-bottom:1px solid #ffffff14;margin-bottom:1.2rem}
   .record dl dt{font:500 1.15rem/1.3 var(--serif);color:var(--paper)}
   .record dl dd{font-size:.85rem;color:#9d9587;margin:.15rem 0 .9rem}
+  /* events & organising: year | role | event */
+  .events{list-style:none;border-top:1px solid #ffffff14}
+  .events li{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:baseline;padding:1.3rem 0;border-bottom:1px solid #ffffff14;transition:background .3s}
+  .events li:hover{background:linear-gradient(90deg,#c9a96a0d,transparent)}
+  .events .yr{font:italic 1.1rem/1.3 var(--serif);color:var(--gold)}
+  .events .role{font:400 1.45rem/1.3 var(--serif);color:var(--paper)}
+  .events .ev{font-size:.95rem;color:#a39b8d}
 
   /* contact */
   .contact{position:relative;overflow:hidden;min-height:min(92vh,760px);display:flex;align-items:center;padding:clamp(4.5rem,9vw,6.5rem) 0;border-top:1px solid #ffffff12}
@@ -284,7 +291,7 @@
     .nav ul{gap:.75rem}
     .nav ul a{letter-spacing:.08em}
   }
-  @media (max-width:680px){
+  @media (max-width:760px){
     .nav ul{display:none}                       /* phones: no room for the links */
   }
   @media (max-width:640px){
@@ -306,6 +313,8 @@
     .roll h3 small{display:block;margin:.6rem 0 0}
     .papers li{grid-template-columns:36px 1fr;gap:1rem}
     .papers .st{grid-column:2;justify-self:start}
+    .events li{grid-template-columns:70px minmax(0,1fr);gap:.3rem 1rem}
+    .events .ev{grid-column:2}
   }
 
   /* ================= MOBILE ================= */
@@ -418,6 +427,7 @@
         <li><a href="#milestones">Milestones</a></li>
         <li><a href="#papers">Ink &amp; Papers</a></li>
         <li><a href="#record">Record</a></li>
+          <li><a href="#events">Events</a></li>
       </ul>
       <a class="btn" href="#contact">Work with me</a>
     </div>
@@ -491,7 +501,7 @@
             <ul>
               <li>Drafted plaints, written statements and interlocutory applications</li>
               <li>Prepared injunction and stay petitions, legal notices and affidavits</li>
-              <li>Observed trial proceedings from filing to arguments</li>
+              <li>Observed trials at the District, Subordinate and Munsif Courts</li>
             </ul></div>
         </li>
         <li class="rv">
@@ -499,7 +509,7 @@
           <div><h3>The Insurance Lawyer Group <small>Insurance</small></h3>
             <ul>
               <li>Researched IRDAI regulation and insurance fraud</li>
-              <li>Drafted consumer complaints against insurers</li>
+              <li>Assisted in drafting complaints against insurers</li>
               <li>Scripted short explainers making insurance law accessible</li>
             </ul></div>
         </li>
@@ -554,6 +564,8 @@
         <li class="rv"><span class="n">02</span><div><h3>The Finance Commission and administrative fairness</h3><p>An empirical study conducted at VIT Chennai.</p></div><span class="st rev">Under review</span></li>
         <li class="rv"><span class="n">03</span><div><h3>Recovering EPF dues from insolvent entities</h3><p>Where social-security dues stand in the IBC waterfall.</p></div><span class="st">Ongoing</span></li>
         <li class="rv"><span class="n">04</span><div><h3>Shell companies and beneficial ownership</h3><p>Piercing the corporate veil under the Companies Act, 2013.</p></div><span class="st">Ongoing</span></li>
+        <li class="rv"><span class="n">05</span><div><h3>Cooperation under compulsion</h3><p>Section 19 of the IBC and the criminal use of disclosures made to resolution professionals. International Conference on Reimagining Criminal Justice, VIT School of Law, 2026.</p></div><span class="st rev">Presented</span></li>
+        <li class="rv"><span class="n">06</span><div><h3>The care commitment and the patent gap</h3><p>A socio-legal study of women inventors in academia. International Conference on TRIPS and the SDGs 2030, DPIIT-IPR Chair &amp; CIRF, CNLU, 2026.</p></div><span class="st rev">Presented</span></li>
       </ol>
     </div>
   </section>
@@ -585,7 +597,7 @@
           </dl>
           <h3 style="margin-top:2rem">Languages</h3>
           <dl>
-            <dt>Tamil · English</dt><dd>Fluent</dd>
+            <dt>Tamil · English</dt><dd>Native · Professional</dd>
             <dt>Hindi · German</dt><dd>Limited · Elementary</dd>
           </dl>
         </div>
@@ -603,12 +615,36 @@
     </div>
   </section>
 
+  <!-- EVENTS -->
+  <section class="s" id="events">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="rv"><div class="kicker"><b>06</b>Events</div><h2 class="h">Behind the <em>scenes</em>.</h2></div>
+        <p class="rv">Conferences, moots and campus clubs where I ran the room: marketing, finance, logistics and guest hospitality.</p>
+      </div>
+      <ol class="events">
+          <li class="rv"><span class="yr">2026</span><span class="role">Student Convenor</span><span class="ev">International Conference on Reimagining Criminal Justice, VITSOL</span></li>
+          <li class="rv"><span class="yr">2026</span><span class="role">Head of Marketing, Organising Committee</span><span class="ev">6th National Moot Court Competition, VITSOL</span></li>
+          <li class="rv"><span class="yr">2026</span><span class="role">Resources Management</span><span class="ev">Lex Sportiva Sports Fest, VITSOL</span></li>
+          <li class="rv"><span class="yr">2025 – 26</span><span class="role">Finance Head</span><span class="ev">Sports Club, VIT Chennai</span></li>
+          <li class="rv"><span class="yr">2025 – 26</span><span class="role">Marketing Head</span><span class="ev">Culinary Club, VIT Chennai</span></li>
+          <li class="rv"><span class="yr">2025 – 26</span><span class="role">Logistics &amp; Hospitality POC</span><span class="ev">Legal Aid, VITSOL</span></li>
+          <li class="rv"><span class="yr">2025</span><span class="role">Associate Marketing Head</span><span class="ev">National Mediation Competition</span></li>
+          <li class="rv"><span class="yr">2025</span><span class="role">Co-ordinator, Food</span><span class="ev">IPR Conference</span></li>
+          <li class="rv"><span class="yr">2025</span><span class="role">Student Co-ordinator, Chief Guest Hospitality</span><span class="ev">Environmental Conference</span></li>
+          <li class="rv"><span class="yr">2025</span><span class="role">Logistics Head</span><span class="ev">Social Justice Day</span></li>
+          <li class="rv"><span class="yr">2025</span><span class="role">Member, Marketing</span><span class="ev">Vibrance Central Committee</span></li>
+          <li class="rv"><span class="yr">2024</span><span class="role">OC, Event Management</span><span class="ev">Vitness, TechnoVIT '24</span></li>
+      </ol>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="bg" aria-hidden="true"></div>
     <div class="wrap">
       <div class="contact-copy">
-        <div class="kicker rv"><b>06</b>Contact</div>
+        <div class="kicker rv"><b>07</b>Contact</div>
         <h2 class="rv">Let's work <em>together</em>.</h2>
         <p class="rv">Open to internships, research collaborations and conversations about corporate, insolvency and securities practice.</p>
         <div class="links rv">
